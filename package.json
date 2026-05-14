@@ -1,0 +1,12 @@
+{
+  "name": "devops-sample-project",
+  "version": "0.1.0",
+  "description": "Sample DevOps project using Git, GitHub, Docker, and GitHub Actions",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node test/run-tests.js"
+  },
+  "author": "",
+  "license": "MIT"
+}
