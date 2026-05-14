@@ -1,7 +1,7 @@
 {
-  "name": "devops-sample-project",
+  "name": "ai-resume-analyzer",
   "version": "0.1.0",
-  "description": "Sample DevOps project using Git, GitHub, Docker, and GitHub Actions",
+  "description": "AI Resume Analyzer sample project with Git, GitHub Actions, Docker, and Jenkins",
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",

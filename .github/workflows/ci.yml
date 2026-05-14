@@ -1,4 +1,4 @@
-name: CI
+name: AI Resume Analyzer CI
 
 on:
   push:
@@ -33,6 +33,6 @@ jobs:
           context: .
           file: ./Dockerfile
           push: false
-          tags: devops-sample-project:ci
+          tags: ai-resume-analyzer:ci
           cache-from: type=gha
           cache-to: type=gha,mode=max

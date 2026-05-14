@@ -3,6 +3,11 @@ const { requestHandler } = require("../src/server");
 
 function createMockResponse() {
   let body = "";
+  let finish;
+  const finished = new Promise((resolve) => {
+    finish = resolve;
+  });
+
   const res = {
     statusCode: 200,
     headers: {},
@@ -16,21 +21,33 @@ function createMockResponse() {
     end(chunk) {
       if (chunk) body += chunk;
       this.body = body;
-      this.finished = Promise.resolve();
+      finish();
     },
+    finished,
   };
   return res;
 }
 
 (async () => {
-  const req = { url: "/", method: "GET", headers: {} };
-  const res = createMockResponse();
+  const apiReq = { url: "/api/message", method: "GET", headers: {} };
+  const apiRes = createMockResponse();
 
-  requestHandler(req, res);
-  await res.finished;
+  requestHandler(apiReq, apiRes);
+  await apiRes.finished;
 
-  assert.strictEqual(res.statusCode, 200, "Expected status code 200");
-  assert.ok(res.body.includes("Hello from DevOps sample project"));
+  assert.strictEqual(apiRes.statusCode, 200, "Expected API status code 200");
+  assert.strictEqual(apiRes.headers["Content-Type"], "application/json; charset=utf-8");
+  const data = JSON.parse(apiRes.body);
+  assert.strictEqual(data.message, "Hello from AI Resume Analyzer");
+
+  const pageReq = { url: "/", method: "GET", headers: {} };
+  const pageRes = createMockResponse();
+
+  requestHandler(pageReq, pageRes);
+  await pageRes.finished;
+
+  assert.strictEqual(pageRes.statusCode, 200, "Expected page status code 200");
+  assert.ok(pageRes.body.includes("DevOps Frontend"));
 
   console.log("All tests passed.");
 })();
